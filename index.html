@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary Ink. — サポート</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+      background: #f8f4ef;
+      color: #1a1610;
+      line-height: 1.9;
+      padding: 0 20px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 60px auto 100px;
+    }
+
+    /* ヘッダー */
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #ede8e2;
+    }
+    .ink-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #3a4878;
+      box-shadow: 0 4px 12px rgba(58,72,120,0.25);
+      flex-shrink: 0;
+    }
+    .header-text {}
+    .app-name {
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: #1a1610;
+      display: block;
+    }
+    .app-sub {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: #9a9088;
+      font-family: "Helvetica Neue", sans-serif;
+    }
+
+    /* ナビ */
+    .nav {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .nav a {
+      font-size: 13px;
+      color: #8b6a40;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e0d8d0;
+      padding-bottom: 2px;
+    }
+    .nav a:hover { border-bottom-color: #8b6a40; }
+
+    /* セクション */
+    section { margin-bottom: 48px; }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 500;
+      color: #3a4878;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 3px solid #3a4878;
+    }
+
+    p {
+      font-size: 14px;
+      color: #3a3028;
+      margin-bottom: 10px;
+    }
+
+    /* 機能カード */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .feature-card {
+      background: white;
+      border: 1px solid #ede8e2;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .feature-icon {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .feature-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #1a1610;
+      margin-bottom: 4px;
+    }
+    .feature-desc {
+      font-size: 12px;
+      color: #9a9088;
+      line-height: 1.6;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: white;
+      border: 1px solid #ede8e2;
+      border-radius: 12px;
+      padding: 20px 20px;
+      margin-bottom: 10px;
+    }
+    .faq-q {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1610;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+    }
+    .faq-q::before {
+      content: "Q.";
+      color: #3a4878;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .faq-a {
+      font-size: 13px;
+      color: #6a5a50;
+      padding-left: 22px;
+      line-height: 1.8;
+    }
+
+    /* お問い合わせ */
+    .contact-box {
+      background: white;
+      border: 1px solid #ede8e2;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+    .contact-box p {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .mail-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 28px;
+      background: #3a4878;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-family: "Helvetica Neue", sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .mail-link:hover { background: #2e3860; }
+
+    /* 区切り */
+    hr {
+      border: none;
+      border-top: 1px solid #ede8e2;
+      margin: 40px 0;
+    }
+
+    /* フッター */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #ede8e2;
+      font-size: 12px;
+      color: #c8c0b8;
+      font-family: "Helvetica Neue", sans-serif;
+      line-height: 1.8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    footer a { color: #9a9088; text-decoration: none; }
+    footer a:hover { color: #3a4878; }
+
+    @media (max-width: 600px) {
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ヘッダー -->
+  <div class="app-header">
+    <div class="ink-dot"></div>
+    <div class="header-text">
+      <span class="app-name">Diary Ink.</span>
+      <span class="app-sub">Support &amp; FAQ</span>
+    </div>
+  </div>
+
+  <!-- ナビ -->
+  <nav class="nav">
+    <a href="#features">機能</a>
+    <a href="#faq">よくある質問</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="privacy-policy.html">プライバシーポリシー</a>
+  </nav>
+
+  <!-- 機能紹介 -->
+  <section id="features">
+    <h2>主な機能</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✒️</div>
+        <div class="feature-title">インクで書く</div>
+        <div class="feature-desc">時間帯・天気に連動したインクで日記を書く</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💧</div>
+        <div class="feature-title">にじみ表現</div>
+        <div class="feature-desc">ペン先と紙質の組み合わせでグリフ単位のにじみを再現</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🕰️</div>
+        <div class="feature-title">古典インク経年変化</div>
+        <div class="feature-desc">書いた日から色が深まる4色の特別なインク</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <div class="feature-title">カレンダー連携</div>
+        <div class="feature-desc">予定・TODOをアプリ内で一元管理</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <div class="feature-title">紙質を選ぶ</div>
+        <div class="feature-desc">無地・横罫・方眼・和紙の4種類</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-title">リマインダー</div>
+        <div class="feature-desc">日記・予定・TODOの通知で書く習慣をサポート</div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2>よくある質問</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">日記データはどこに保存されますか？</div>
+      <div class="faq-a">
+        すべてのデータはお使いの iPhone / iPad 内にのみ保存されます。
+        当社のサーバーへの送信は一切ありません。
+        アプリを削除するとデータも完全に消去されます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">天気機能に位置情報が必要ですか？</div>
+      <div class="faq-a">
+        天気ウィジェットと「空のインク」の連動機能に位置情報（市区町村レベル）を使用します。
+        設定から天気機能をオフにすると、位置情報の取得も行いません。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">古典インクの色はいつ変わりますか？</div>
+      <div class="faq-a">
+        書いた日から日数が経つにつれて、対数カーブで色が変化していきます。
+        変化は最大365日かけてゆっくり進みます。
+        設定から経年変化をオフにすることも可能です。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">書いた日記を後から編集できますか？</div>
+      <div class="faq-a">
+        日記の詳細画面右上の鉛筆（✏️）アイコンから修正できます。
+        インク色は変更できませんが、本文・ペン先・書体・紙質を変更して保存できます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">iPhone カレンダーの予定は自動で同期されますか？</div>
+      <div class="faq-a">
+        設定 → カレンダー連携 から「iPhone カレンダーを表示」をオンにすると
+        既存の予定が Diary Ink. のカレンダーに表示されます。
+        同期はオプションであり、オフのままでも利用できます。
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">データのバックアップや書き出しはできますか？</div>
+      <div class="faq-a">
+        現在（v1.0）はデータのエクスポート機能は準備中です。
+        iCloud バックアップを有効にしている場合、デバイスのバックアップとともに
+        アプリデータも保護されます。
+      </div>
+    </div>
+
+  </section>
+
+  <hr>
+
+  <!-- お問い合わせ -->
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <div class="contact-box">
+      <p>ご不明な点・不具合のご報告はメールにてお気軽にどうぞ。</p>
+      <p style="font-size:13px; color:#9a9088;">通常 2〜3 営業日以内にご返信いたします。</p>
+      <a class="mail-link" href="mailto:frex.design.2022@gmail.com">
+        frex.design.2022@gmail.com
+      </a>
+      <p style="margin-top:20px; font-size:12px; color:#c8c0b8; font-family:'Helvetica Neue',sans-serif;">
+        FRe:x Design / 株式会社フレックスデザイン — 秋田県
+      </p>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <span>© 2026 FRe:x Design / 株式会社フレックスデザイン</span>
+    <span><a href="privacy-policy.html">プライバシーポリシー</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
